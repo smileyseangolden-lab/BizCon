@@ -2,7 +2,7 @@
 
 Single-file static landing page for **bizcon.com**, the parent marketing site for BizCon LLC. Routes visitors to ContractShield (live) and ProposalManager (coming soon).
 
-Built as a self-contained `index.html` (CSS + JS inline, inline-SVG logos) served by nginx in a Docker container — drops cleanly onto your existing Hostinger VPS or any DigitalOcean droplet / App Platform deployment.
+Built as a self-contained `index.html` (CSS + JS inline, inline-SVG logos). Deployed as a **Static Site component on DigitalOcean App Platform** — same project as ContractShield, no extra app server cost.
 
 ---
 
@@ -14,9 +14,7 @@ Built as a self-contained `index.html` (CSS + JS inline, inline-SVG logos) serve
 | `favicon.svg` | BizCon stacked-mark favicon |
 | `robots.txt`, `sitemap.xml` | SEO basics |
 | `assets/` | ContractShield logo SVGs (kept for future use) |
-| `Dockerfile` | nginx:alpine image that bundles + serves the site |
-| `nginx.conf` | gzip, security headers, cache rules, `/healthz` endpoint |
-| `docker-compose.yml` | One-service compose; exposes container port 80 → host port **8090** |
+| `Dockerfile`, `nginx.conf`, `docker-compose.yml` | Optional — for local Docker preview only. App Platform does **not** use these for the static site deploy. |
 | `.dockerignore`, `.gitignore` | hygiene |
 
 ---
@@ -25,7 +23,7 @@ Built as a self-contained `index.html` (CSS + JS inline, inline-SVG logos) serve
 
 Open `index.html` directly in a browser — no build step.
 
-Or run via Docker:
+Or run via Docker if you want the production nginx headers/caching locally:
 
 ```bash
 docker compose up -d --build
@@ -34,67 +32,49 @@ docker compose up -d --build
 
 ---
 
-## Production deploy (Hostinger VPS / DigitalOcean droplet)
+## Production deploy — DigitalOcean App Platform (Static Site)
 
-The site is published on host port **8090**. Front it with nginx / Caddy / Cloudflare for `bizcon.com` → `localhost:8090`.
+The site lives in the same DO project as ContractShield (`contract-app` / project `first-project`). App Platform includes **3 free Static Site components per account**, so adding `bizcon.com` is $0.
 
-### One-time setup on the VPS
+### One-time setup
+
+1. **DO Control Panel → Apps → `contract-app` → Create / Components → Create Component → Static Site**
+   *(Or create a brand new App named `bizcon-landing` if you'd rather keep it isolated. Either works; same cost.)*
+2. **Source:** connect this GitHub repo, branch `main` (or whichever you promote to prod).
+3. **Build settings:**
+   - Build command: *(leave empty)*
+   - Output directory: `/`
+   - Index document: `index.html`
+   - Error document: `index.html`
+4. **HTTP routes:** `/` (default).
+5. **Custom domains:** add both
+   - `bizcon.com`
+   - `www.bizcon.com` (set as alias / redirect to apex per your preference)
+6. **DNS:** App Platform will give you a target hostname / `ALIAS` record. In your DO DNS panel for `bizcon.com`:
+   - `@` → `ALIAS`/`A` to the App Platform endpoint shown in the domain wizard
+   - `www` → `CNAME` to the same endpoint
+7. App Platform provisions a Let's Encrypt cert automatically once DNS resolves.
+
+### Verify
 
 ```bash
-ssh root@148.230.82.66
-mkdir -p /opt/bizcon-landing
-cd /opt/bizcon-landing
-git clone https://github.com/<YOUR-ORG>/bizcon-landing.git .
-docker compose up -d --build
-curl http://localhost:8090/healthz   # → ok
+curl -I https://bizcon.com           # → 200 OK
+curl -I https://www.bizcon.com       # → 200 OK (or 301 to apex, depending on your choice)
 ```
-
-### Reverse proxy (host nginx) — add a server block
-
-```nginx
-server {
-    listen 80;
-    server_name bizcon.com www.bizcon.com;
-
-    location / {
-        proxy_pass http://localhost:8090;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Then `certbot --nginx -d bizcon.com -d www.bizcon.com` for HTTPS.
-
-### DigitalOcean App Platform alternative
-
-If you'd rather skip the VPS for this static site, App Platform can build straight from the repo:
-
-1. New App → connect this GitHub repo
-2. Resource type: **Static Site** (auto-detects `index.html`)
-3. Build command: *(none)*  · Output dir: `/`
-4. Add custom domain `bizcon.com`
 
 ---
 
-## Update flow (your standard CLI sequence)
+## Update flow
 
-After pushing changes to the current branch on GitHub:
+App Platform auto-deploys on push to the connected branch:
 
 ```bash
-ssh root@148.230.82.66
-cd /opt/bizcon-landing
-git status                        # confirm clean
-git branch                        # confirm correct branch
-git log --oneline -5              # confirm latest commits
-git pull
-docker compose down
-docker compose up -d --build
-docker compose logs -f --tail=50  # ctrl-c to exit
-curl -I http://localhost:8090     # → 200 OK
+git add -A
+git commit -m "…"
+git push origin <branch>
 ```
+
+Watch the build/deploy in **Apps → component → Activity**. Rollback is one click from the same page.
 
 ---
 

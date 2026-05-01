@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none" aria-label="ContractShield">
+  <defs>
+    <linearGradient id="wmShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fb3e8"></stop>
+      <stop offset="1" stop-color="#1e3a5f"></stop>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4,8)">
+    <path d="M24 0 L48 8 V22 C48 34 38 42 24 48 C10 42 0 34 0 22 V8 Z" fill="url(#wmShield)" stroke="#1e3a5f" stroke-width="1.5" stroke-linejoin="round"></path>
+    <path d="M13 24 L21 31 L34 18" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  </g>
+  <text x="68" y="42" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="26" fill="#1e3a5f" letter-spacing="-0.5">CONTRACT<tspan fill="#2fb3e8">SHIELD</tspan></text>
+</svg>

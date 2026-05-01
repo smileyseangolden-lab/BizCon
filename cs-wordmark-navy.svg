@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="ContractShield">
+  <defs>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fb3e8"></stop>
+      <stop offset="1" stop-color="#1e3a5f"></stop>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 L56 12 V30 C56 44 46 54 32 60 C18 54 8 44 8 30 V12 Z" fill="url(#shieldFill)" stroke="#1e3a5f" stroke-width="2" stroke-linejoin="round"></path>
+  <path d="M20 32 L29 40 L44 24" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+</svg>

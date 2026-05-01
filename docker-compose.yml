@@ -1,0 +1,24 @@
+# Standalone compose for the bizcon.com landing page.
+# If you're adding this to your existing multi-app compose on the VPS,
+# copy the `bizcon-landing` service block into that file instead.
+#
+# Public port 8090 chosen to avoid your existing port allocations
+# (3000 LeadFlow, 3001 ContractShield, 5000 ProposalManager,
+#  18080/18081/4000 ContractShield/PropManager/Closer).
+# Put your reverse proxy / DNS in front of 8090 for bizcon.com.
+
+services:
+  bizcon-landing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bizcon-landing:latest
+    container_name: bizcon-landing
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

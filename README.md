@@ -12,6 +12,7 @@ Built as a self-contained `index.html` (CSS + JS inline, inline-SVG logos). Depl
 |---|---|
 | `index.html` | The whole landing page — production-ready |
 | `favicon.svg` | BizCon stacked-mark favicon |
+| `og-share.png` | Open Graph / social share image (1200×630) |
 | `robots.txt`, `sitemap.xml` | SEO basics |
 | `assets/` | ContractShield logo SVGs (kept for future use) |
 | `Dockerfile`, `nginx.conf`, `docker-compose.yml` | Optional — for local Docker preview only. App Platform does **not** use these for the static site deploy. |
@@ -78,16 +79,13 @@ Watch the build/deploy in **Apps → component → Activity**. Rollback is one c
 
 ---
 
-## TBD / placeholder items inside `index.html`
+## Remaining placeholder items
 
-These are flagged visibly in the page with a `TBD` chip:
+No visible TBDs remain on the page, but a few things still need real backing:
 
-- Contact email — currently `hello@bizcon.com`
-- BizCon LLC mailing address (footer)
-- Privacy & Terms URLs (currently `#`)
-- Open Graph share image at `/og-share.png`
-
-Search the file for `TBD` or `placeholder` to find each one.
+- `hello@bizcon.com` must become a real inbox — it receives both Contact mail and ProposalManager waitlist signups (mailto links)
+- The ProposalManager waitlist is a `mailto:` link for now; swap for a real form service (e.g. Formspark, Tally, Mailchimp) when ready
+- Privacy & Terms pages don't exist yet — links were removed from the footer; re-add them once the pages are written
 
 ---
 

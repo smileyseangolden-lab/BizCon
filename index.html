@@ -12,7 +12,44 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bizcon.com/" />
   <meta property="og:image" content="https://bizcon.com/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bizcon.com/og-share.png" />
+  <link rel="canonical" href="https://bizcon.com/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bizcon.com/#org",
+        "name": "BizCon LLC",
+        "url": "https://bizcon.com/",
+        "logo": "https://bizcon.com/favicon.svg",
+        "slogan": "Business. Connected."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ContractShield",
+        "url": "https://contractshield.bizcon.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "publisher": { "@id": "https://bizcon.com/#org" },
+        "description": "AI-powered contract review and signing — auto-redline contracts in tracked-changes Word format, configure your risk posture, route approvals, and send for signature."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ProposalManager",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "publisher": { "@id": "https://bizcon.com/#org" },
+        "description": "AI-powered proposal generation and triage — ingest bid packages, extract scope, and turn complex RFPs into winning proposals."
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -143,6 +180,7 @@
     }
     .nav__link:hover { color: var(--cs-mid); }
     .nav__cta {
+      white-space: nowrap;
       padding: 10px 18px;
       border-radius: var(--bz-radius-md);
       background: var(--bz-navy);
@@ -155,8 +193,9 @@
 
     @media (max-width: 640px) {
       .nav__inner { height: 64px; }
-      .nav__links { gap: 18px; }
+      .nav__links { gap: 14px; }
       .nav__link[data-hide-mobile] { display: none; }
+      .nav__cta { padding: 9px 13px; font-size: 13px; }
     }
 
     /* ───── Logo lockup ───── */
@@ -298,107 +337,201 @@
     .btn .arrow { transition: transform .25s var(--ease); }
     .btn:hover .arrow { transform: translateX(4px); }
 
-    /* ───── Hero visual: floating stacked cards ───── */
+    /* ───── Hero visual: product story vignette ─────
+       A faux ContractShield review screen (tracked-changes redline,
+       resolved risk flag, signature hand-off) with a ProposalManager
+       triage card peeking behind it. Visible on all screen sizes. */
     .hero__visual {
       position: relative;
-      aspect-ratio: 1 / 1;
-      max-width: 520px;
+      max-width: 560px;
       margin-left: auto;
       width: 100%;
     }
-    @media (max-width: 640px) {
-      .hero__visual { display: none; }
+    @media (max-width: 1023px) {
+      .hero__visual { margin: 8px auto 0; max-width: 480px; }
     }
-    .hv-card {
-      position: absolute;
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(15,42,74,0.18), 0 4px 12px rgba(15,42,74,0.08);
-      overflow: hidden;
-      transform-origin: center center;
-    }
-    .hv-card--1 {
-      left: 6%; top: 10%;
-      width: 64%; height: 38%;
-      background: linear-gradient(135deg, #1E3A5F 0%, #0F2A4A 100%);
-      animation: drift1 6s ease-in-out infinite;
-    }
-    .hv-card--2 {
-      left: 22%; top: 32%;
-      width: 64%; height: 38%;
-      background: linear-gradient(135deg, #1B7FBF 0%, #1E3A5F 100%);
-      animation: drift2 6s ease-in-out infinite;
-    }
-    .hv-card--3 {
-      left: 14%; top: 54%;
-      width: 64%; height: 38%;
-      background: linear-gradient(135deg, #2BB3E8 0%, #1B7FBF 100%);
-      animation: drift3 6s ease-in-out infinite;
-    }
-    .hv-card__chip {
-      position: absolute;
-      top: 18px; left: 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: var(--bz-radius-pill);
-      background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .hv-card__dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
-    }
-    .hv-card__bars {
-      position: absolute;
-      bottom: 22px; left: 22px; right: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .hv-card__bar {
-      height: 6px;
-      border-radius: 3px;
-      background: rgba(255,255,255,0.28);
-    }
-    .hv-card__bar--w1 { width: 86%; }
-    .hv-card__bar--w2 { width: 64%; }
-    .hv-card__bar--w3 { width: 42%; }
 
-    /* Decorative grid behind cards */
     .hero__visual::before {
       content: '';
       position: absolute;
-      inset: -8% -4% -4% -8%;
+      inset: -10% -6% -6% -10%;
       background:
-        radial-gradient(circle at 30% 30%, rgba(43,179,232,0.20), transparent 60%),
+        radial-gradient(circle at 30% 30%, rgba(43,179,232,0.18), transparent 60%),
         radial-gradient(circle at 70% 70%, rgba(15,42,74,0.10), transparent 55%);
       filter: blur(8px);
       z-index: 0;
+      pointer-events: none;
     }
 
-    @keyframes drift1 {
-      0%, 100% { transform: translateY(0) translateX(0); }
-      50%      { transform: translateY(-6px) translateX(2px); }
+    .hv-window {
+      position: relative;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--bz-mist);
+      box-shadow: 0 24px 60px rgba(15,42,74,0.16), 0 4px 14px rgba(15,42,74,0.07);
+      overflow: hidden;
     }
-    @keyframes drift2 {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-4px) translateX(-3px); }
+    .hv-window--pm {
+      width: 74%;
+      margin-left: auto;
+      z-index: 1;
+      animation: hv-float 8s ease-in-out infinite reverse;
     }
-    @keyframes drift3 {
+    .hv-window--cs {
+      width: 88%;
+      margin-top: -52px;
+      z-index: 2;
+      animation: hv-float 7s ease-in-out infinite;
+    }
+    @keyframes hv-float {
       0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-7px) translateX(2px); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .hv-window__bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bz-cloud);
+      border-bottom: 1px solid var(--bz-mist);
+    }
+    .hv-window__dots { display: inline-flex; gap: 5px; flex: 0 0 auto; }
+    .hv-window__dots i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      display: block;
+    }
+    .hv-window__title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bz-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .hv-window__badge {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: var(--bz-radius-pill);
+    }
+    .hv-window__badge--live  { background: rgba(22,163,74,0.12); color: #15803d; }
+    .hv-window__badge--teal  { background: rgba(14,140,140,0.12); color: #0E8C8C; }
+
+    /* Faux document body with skeleton text lines */
+    .hv-doc {
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .hv-line {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bz-mist);
+    }
+    .hv-line--title { height: 12px; background: #C7D2DE; }
+    .w-90 { width: 90%; } .w-85 { width: 85%; } .w-75 { width: 75%; }
+    .w-70 { width: 70%; } .w-60 { width: 60%; } .w-55 { width: 55%; }
+
+    /* Tracked-changes redline block */
+    .hv-redline {
+      border-left: 3px solid var(--cs-mid);
+      background: rgba(43,179,232,0.07);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 2px 0;
+    }
+    .hv-line--del {
+      background: rgba(194,72,63,0.30);
+      position: relative;
+    }
+    .hv-line--del::after {
+      /* strikethrough over the deleted clause */
+      content: '';
+      position: absolute;
+      left: -2px; right: -2px; top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: #C2483F;
+      border-radius: 1px;
+    }
+    .hv-line--ins { background: var(--cs-mid); }
+    .hv-redline__tag {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #15803d;
+      background: rgba(22,163,74,0.10);
+      padding: 3px 9px;
+      border-radius: var(--bz-radius-pill);
+      margin-top: 2px;
+    }
+    .hv-redline__tag svg { width: 10px; height: 10px; stroke: #15803d; }
+
+    /* Signature hand-off row */
+    .hv-doc__footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--bz-mist);
+    }
+    .hv-sig {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--bz-navy);
+    }
+    .hv-sig__check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(22,163,74,0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .hv-sig__check svg { width: 10px; height: 10px; stroke: #16a34a; }
+
+    /* ProposalManager triage card body */
+    .hv-pm-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hv-pm-body .hv-line { height: 7px; }
+    .hv-pm-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pm-teal);
+      margin-top: 2px;
     }
 
     /* ============================================================
        SECTION HEADERS
        ============================================================ */
     section { position: relative; }
+    section[id] { scroll-margin-top: 88px; }
     .section { padding: 120px 0; }
     @media (max-width: 1024px) { .section { padding: 96px 0; } }
     @media (max-width: 640px)  { .section { padding: 72px 0; } }
@@ -468,9 +601,10 @@
 
     .product-card__top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 12px 16px;
       margin-bottom: 28px;
     }
 
@@ -655,6 +789,110 @@
     }
 
     /* ============================================================
+       HOW IT WORKS
+       ============================================================ */
+    .how { background: var(--bz-white); }
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .how-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    }
+    .step {
+      padding: 32px 28px;
+      background: var(--bz-cloud);
+      border: 1px solid var(--bz-mist);
+      border-radius: var(--bz-radius-lg);
+    }
+    .step__num {
+      display: inline-flex;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--bz-navy);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--bz-font-display);
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+    .step h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .step p {
+      color: var(--bz-muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       CLOSING CTA BAND
+       ============================================================ */
+    .cta-band {
+      position: relative;
+      background: linear-gradient(135deg, var(--bz-slate) 0%, var(--bz-navy) 100%);
+      padding: 100px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) { .cta-band { padding: 72px 0; } }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 85%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 85%);
+      pointer-events: none;
+    }
+    .cta-band__inner { position: relative; }
+    .cta-band h2 {
+      color: #fff;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .cta-band p {
+      color: rgba(255,255,255,0.75);
+      font-size: clamp(16px, 1.4vw, 18px);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .cta-band__ctas {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn--white {
+      background: #fff;
+      color: var(--bz-navy);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+    }
+    .btn--white:hover {
+      background: var(--bz-cloud);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.25);
+    }
+    .btn--outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.40);
+    }
+    .btn--outline:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ============================================================
        TRUST STRIP
        ============================================================ */
     .trust {
@@ -769,20 +1007,6 @@
       font-size: 13px;
       color: rgba(255,255,255,0.5);
     }
-    .tbd {
-      display: inline-block;
-      padding: 1px 8px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.7);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
     /* ============================================================
        SCROLL REVEAL
        ============================================================ */
@@ -883,9 +1107,10 @@
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#products" class="nav__link">Products</a>
+        <a href="#how" class="nav__link" data-hide-mobile>How It Works</a>
         <a href="#why" class="nav__link" data-hide-mobile>Why BizCon</a>
         <a href="mailto:hello@bizcon.com" class="nav__link" data-hide-mobile>Contact</a>
-        <a href="#products" class="nav__cta">Explore</a>
+        <a href="https://contractshield.bizcon.com" class="nav__cta">Try ContractShield</a>
       </nav>
     </div>
   </header>
@@ -911,36 +1136,61 @@
             A trusted B2B platform for the AI-powered workspace.
           </p>
           <div class="hero__ctas reveal" data-delay="3">
-            <a href="#products" class="btn btn--primary">
-              Explore Our Products
+            <a href="https://contractshield.bizcon.com" class="btn btn--primary">
+              Try ContractShield
               <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#why" class="btn btn--ghost">Why BizCon</a>
+            <a href="#products" class="btn btn--ghost">Explore Our Products</a>
           </div>
         </div>
 
         <div class="hero__visual reveal" data-delay="2" aria-hidden="true">
-          <div class="hv-card hv-card--1">
-            <span class="hv-card__chip"><span class="hv-card__dot"></span>BizCon Platform</span>
-            <div class="hv-card__bars">
-              <div class="hv-card__bar hv-card__bar--w1"></div>
-              <div class="hv-card__bar hv-card__bar--w2"></div>
+          <!-- ProposalManager triage card (peeking behind) -->
+          <div class="hv-window hv-window--pm">
+            <div class="hv-window__bar">
+              <span class="hv-window__dots"><i></i><i></i><i></i></span>
+              <span class="hv-window__title">ProposalManager — RFP-2026-114.pdf</span>
+              <span class="hv-window__badge hv-window__badge--teal">Synopsis ready</span>
+            </div>
+            <div class="hv-pm-body">
+              <div class="hv-line hv-line--title w-55"></div>
+              <div class="hv-line w-90"></div>
+              <div class="hv-line w-70"></div>
+              <p class="hv-pm-meta">Scope extracted · 14 IO points identified</p>
             </div>
           </div>
-          <div class="hv-card hv-card--2">
-            <span class="hv-card__chip"><span class="hv-card__dot"></span>ProposalManager</span>
-            <div class="hv-card__bars">
-              <div class="hv-card__bar hv-card__bar--w2"></div>
-              <div class="hv-card__bar hv-card__bar--w3"></div>
+
+          <!-- ContractShield review screen (front) -->
+          <div class="hv-window hv-window--cs">
+            <div class="hv-window__bar">
+              <span class="hv-window__dots"><i></i><i></i><i></i></span>
+              <span class="hv-window__title">ContractShield — MSA_Acme_v3.docx</span>
+              <span class="hv-window__badge hv-window__badge--live">Review complete</span>
             </div>
-          </div>
-          <div class="hv-card hv-card--3">
-            <span class="hv-card__chip"><span class="hv-card__dot"></span>ContractShield</span>
-            <div class="hv-card__bars">
-              <div class="hv-card__bar hv-card__bar--w1"></div>
-              <div class="hv-card__bar hv-card__bar--w3"></div>
+            <div class="hv-doc">
+              <div class="hv-line hv-line--title w-60"></div>
+              <div class="hv-line w-90"></div>
+              <div class="hv-line w-75"></div>
+              <div class="hv-redline">
+                <div class="hv-line hv-line--del w-85"></div>
+                <div class="hv-line hv-line--ins w-70"></div>
+                <span class="hv-redline__tag">
+                  <svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.5 2.5L10 3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Liability cap — resolved
+                </span>
+              </div>
+              <div class="hv-line w-85"></div>
+              <div class="hv-line w-60"></div>
+              <div class="hv-doc__footer">
+                <span class="hv-sig">
+                  <span class="hv-sig__check">
+                    <svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.5 2.5L10 3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Approved — sent for signature
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -1037,8 +1287,8 @@
             </ul>
 
             <div class="product-card__cta-row">
-              <a href="https://proposalmanager.bizcon.com" class="btn btn--pm">
-                Learn More
+              <a href="mailto:hello@bizcon.com?subject=ProposalManager%20waitlist&amp;body=Please%20add%20me%20to%20the%20ProposalManager%20launch%20list." class="btn btn--pm">
+                Join the Waitlist
                 <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -1046,6 +1296,37 @@
               <span class="product-card__meta">Built for proposal &amp; bid teams</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS
+         ============================================================ -->
+    <section class="section how" id="how">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2>From inbox to done — in three steps.</h2>
+          <p>ContractShield today, ProposalManager at launch — every BizCon product follows the same simple flow.</p>
+        </header>
+
+        <div class="how-grid">
+          <div class="step reveal" data-delay="1">
+            <span class="step__num">1</span>
+            <h3>Upload your document</h3>
+            <p>Drop in a contract — or an entire bid package. BizCon products ingest Word, PDF, and more, with no template prep required.</p>
+          </div>
+          <div class="step reveal" data-delay="2">
+            <span class="step__num">2</span>
+            <h3>AI does the heavy lifting</h3>
+            <p>ContractShield auto-redlines in tracked changes against your risk posture. ProposalManager extracts scope and drafts the response.</p>
+          </div>
+          <div class="step reveal" data-delay="3">
+            <span class="step__num">3</span>
+            <h3>Review, approve, send</h3>
+            <p>Your team approves with a full audit trail behind every change — then send for signature or submit the winning bid.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1142,6 +1423,25 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         CLOSING CTA
+         ============================================================ -->
+    <section class="cta-band">
+      <div class="container cta-band__inner reveal">
+        <h2>Ready to put your contracts under review?</h2>
+        <p>ContractShield is live today — get your first AI redline in minutes. And join the ProposalManager waitlist to be first in line at launch.</p>
+        <div class="cta-band__ctas">
+          <a href="https://contractshield.bizcon.com" class="btn btn--white">
+            Visit ContractShield
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="mailto:hello@bizcon.com?subject=ProposalManager%20waitlist&amp;body=Please%20add%20me%20to%20the%20ProposalManager%20launch%20list." class="btn btn--outline">Join the ProposalManager Waitlist</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============================================================
@@ -1156,8 +1456,7 @@
         </a>
         <p class="footer__tag">Business. Connected.</p>
         <p class="footer__copy">
-          © 2026 BizCon LLC. All rights reserved.<br/>
-          BizCon LLC · Mailing address <span class="tbd">TBD</span>
+          © 2026 BizCon LLC. All rights reserved.
         </p>
       </div>
 
@@ -1165,23 +1464,22 @@
         <h4>Products</h4>
         <ul class="footer__links">
           <li><a href="https://contractshield.bizcon.com">ContractShield</a></li>
-          <li><a href="https://proposalmanager.bizcon.com">ProposalManager</a></li>
+          <li><a href="mailto:hello@bizcon.com?subject=ProposalManager%20waitlist&amp;body=Please%20add%20me%20to%20the%20ProposalManager%20launch%20list.">ProposalManager — Join the Waitlist</a></li>
         </ul>
       </div>
 
       <div>
         <h4>Company</h4>
         <ul class="footer__links">
-          <li><a href="mailto:hello@bizcon.com">Contact <span class="tbd">TBD email</span></a></li>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#why">Why BizCon</a></li>
+          <li><a href="mailto:hello@bizcon.com">Contact</a></li>
         </ul>
       </div>
     </div>
 
     <div class="container footer__legal">
       <span>BizCon — A trusted B2B platform for the AI-powered workspace.</span>
-      <span>v1.0 · Production</span>
     </div>
   </footer>
 
